@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Practice Module | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dsa.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item active">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Personal &amp; Admin</div>
+        <a href="profile.html" class="menu-item">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="admin.html" class="menu-item" id="adminNavLink" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">Data Structures &amp; Algorithms Question Bank</h2>
+        </div>
+        <div class="nav-right">
+          <div class="streak-pill">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakCount">1 Days</span>
+          </div>
+          <button class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Progress Summary Banner -->
+        <div class="card" style="margin-bottom: 1.5rem; background: var(--bg-card);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+            <div>
+              <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Curated Campus Coding Sheet</h3>
+              <p style="font-size:0.85rem;">Master standard placement patterns asked by TCS, Infosys, Amazon, and Deloitte.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:2rem;">
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Solved</span>
+                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);" id="dsaTotalSolvedCount">0 / 12</div>
+              </div>
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Readiness</span>
+                <div style="font-size:1.4rem; font-weight:800; color:var(--success);" id="dsaPercentVal">0%</div>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <span class="badge badge-easy">Easy: <strong id="dsaEasyCount" style="margin-left:0.2rem;">0</strong></span>
+                <span class="badge badge-medium">Med: <strong id="dsaMedCount" style="margin-left:0.2rem;">0</strong></span>
+                <span class="badge badge-hard">Hard: <strong id="dsaHardCount" style="margin-left:0.2rem;">0</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-track" style="margin-top:1.25rem;">
+            <div class="progress-fill" id="dsaProgressBarFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 12 Category Chips Carousel -->
+        <div class="category-chips">
+          <button class="chip-btn active" data-category="All">All Categories</button>
+          <button class="chip-btn" data-category="Arrays">Arrays</button>
+          <button class="chip-btn" data-category="Strings">Strings</button>
+          <button class="chip-btn" data-category="Linked Lists">Linked Lists</button>
+          <button class="chip-btn" data-category="Stack">Stack</button>
+          <button class="chip-btn" data-category="Queue">Queue</button>
+          <button class="chip-btn" data-category="Binary Search">Binary Search</button>
+          <button class="chip-btn" data-category="Sorting">Sorting</button>
+          <button class="chip-btn" data-category="Recursion">Recursion</button>
+          <button class="chip-btn" data-category="Trees">Trees</button>
+          <button class="chip-btn" data-category="Graphs">Graphs</button>
+          <button class="chip-btn" data-category="Dynamic Programming">Dynamic Programming</button>
+          <button class="chip-btn" data-category="Hashing">Hashing</button>
+        </div>
+
+        <!-- Filters & Search Bar -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="dsaSearchInput" class="form-control" placeholder="Search problem title or topic...">
+          </div>
+
+          <div class="filter-selects">
+            <select id="difficultyFilter">
+              <option value="All">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+
+            <select id="companyFilter">
+              <option value="All">All Recruiter Tags</option>
+              <option value="Amazon">Amazon</option>
+              <option value="Google">Google</option>
+              <option value="Microsoft">Microsoft</option>
+              <option value="TCS">TCS</option>
+              <option value="Infosys">Infosys</option>
+              <option value="Accenture">Accenture</option>
+              <option value="Cognizant">Cognizant</option>
+              <option value="Capgemini">Capgemini</option>
+              <option value="Deloitte">Deloitte</option>
+              <option value="Wipro">Wipro</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Questions Table -->
+        <div class="card dsa-table-card">
+          <table class="dsa-table">
+            <thead>
+              <tr>
+                <th style="width: 40px; text-align:center;">Status</th>
+                <th>Problem Title</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Target Recruiters</th>
+                <th style="text-align: right;">Save</th>
+              </tr>
+            </thead>
+            <tbody id="dsaTableBody">
+              <tr>
+                <td colspan="6" style="text-align:center; padding:2rem;">Loading problem bank...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Problem Statement Modal -->
+  <div class="modal-overlay" id="problemModalOverlay">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <h3 class="card-title" id="modalProblemTitle">Problem Title</h3>
+          <span class="badge" id="modalProblemDifficulty">Easy</span>
+          <span class="badge badge-primary" id="modalProblemCategory">Category</span>
+        </div>
+        <button class="modal-close" id="closeProblemModal">&times;</button>
+      </div>
+
+      <div class="modal-body problem-modal-body">
+        <!-- Problem Statement -->
+        <div>
+          <h4 style="margin-bottom:0.5rem; font-size:0.95rem;">Problem Statement</h4>
+          <p class="problem-desc" id="modalProblemDesc"></p>
+        </div>
+
+        <!-- Examples -->
+        <div id="modalProblemExamples"></div>
+
+        <!-- Constraints -->
+        <div class="constraints-box" id="modalProblemConstraints"></div>
+
+        <!-- Hints Accordion -->
+        <div>
+          <h4 style="margin-bottom:0.5rem; font-size:0.95rem;">Interview Hints</h4>
+          <div id="modalProblemHints"></div>
+        </div>
+
+        <!-- Solution Approach -->
+        <div>
+          <h4 style="margin-bottom:0.5rem; font-size:0.95rem;">Solution Approach &amp; Complexity</h4>
+          <div class="card" style="background:var(--bg-hover); padding:1rem;" id="modalProblemSolution"></div>
+        </div>
+
+        <!-- Code Starter / Reference Implementation -->
+        <div>
+          <h4 style="margin-bottom:0.5rem; font-size:0.95rem;">Code Solutions</h4>
+          <div class="code-tabs">
+            <button class="code-tab-btn active" data-lang="cpp">C++</button>
+            <button class="code-tab-btn" data-lang="java">Java</button>
+            <button class="code-tab-btn" data-lang="python">Python</button>
+          </div>
+          <pre class="code-snippet"><code id="modalCodeSnippet">// Code template</code></pre>
+        </div>
+
+        <!-- Student Notes -->
+        <div>
+          <h4 style="margin-bottom:0.5rem; font-size:0.95rem;">Your Implementation Notes</h4>
+          <textarea class="form-control" id="modalProblemNotes" placeholder="Record key edge cases, time complexity analysis, or reminders..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalBookmarkBtn">
+          <i class="fa-regular fa-bookmark"></i> Bookmark
+        </button>
+        <button class="btn btn-primary" id="modalMarkSolvedBtn">
+          <i class="fa-regular fa-circle-check"></i> Mark as Solved
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dsa.js"></script>
+</body>
+</html>

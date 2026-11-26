@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aptitude CBT Exam Portal | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/aptitude.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item active">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Personal &amp; Admin</div>
+        <a href="profile.html" class="menu-item">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="admin.html" class="menu-item" id="adminNavLink" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">Aptitude &amp; Reasoning CBT Assessment Portal</h2>
+        </div>
+        <div class="nav-right">
+          <div class="streak-pill">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakCount">1 Days</span>
+          </div>
+          <button class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- 1. Aptitude Hub (Category Cards & History) -->
+        <div id="aptitudeHub">
+          <!-- Hub Header Banner -->
+          <div class="aptitude-header-card">
+            <div>
+              <h2 style="font-size:1.4rem; margin-bottom:0.35rem;">Campus Aptitude Test Simulator</h2>
+              <p style="font-size:0.9rem; max-width:650px;">Prepare for online assessments conducted by TCS NQT, Infosys, Wipro, and Accenture. Real-time countdown timer, palette navigation, and instant performance analysis.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" data-action="open-test-modal" data-category="All">
+              <i class="fa-solid fa-play"></i> Launch Custom Mock Test
+            </button>
+          </div>
+
+          <!-- Category Cards Grid -->
+          <div class="category-cards-grid">
+            <!-- Quantitative -->
+            <div class="category-card">
+              <div>
+                <div class="category-icon-title">
+                  <div class="icon-box"><i class="fa-solid fa-calculator"></i></div>
+                  <div>
+                    <h3 style="font-size:1.15rem;">Quantitative Aptitude</h3>
+                    <span class="badge badge-primary" id="quantCount">15 Questions</span>
+                  </div>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Time &amp; Work, Percentages, Speed Time &amp; Distance, Profit &amp; Loss, Ratio &amp; Proportion, Averages.
+                </p>
+              </div>
+              <button class="btn btn-secondary" data-action="open-test-modal" data-category="Quantitative Aptitude">
+                Take Quant Test <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Logical Reasoning -->
+            <div class="category-card">
+              <div>
+                <div class="category-icon-title">
+                  <div class="icon-box"><i class="fa-solid fa-puzzle-piece"></i></div>
+                  <div>
+                    <h3 style="font-size:1.15rem;">Logical Reasoning</h3>
+                    <span class="badge badge-info" id="logicalCount">12 Questions</span>
+                  </div>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Blood Relations, Syllogisms, Number Series, Coding-Decoding, Direction Sense, Critical Thinking.
+                </p>
+              </div>
+              <button class="btn btn-secondary" data-action="open-test-modal" data-category="Logical Reasoning">
+                Take Logical Test <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Verbal Ability -->
+            <div class="category-card">
+              <div>
+                <div class="category-icon-title">
+                  <div class="icon-box"><i class="fa-solid fa-spell-check"></i></div>
+                  <div>
+                    <h3 style="font-size:1.15rem;">Verbal Ability</h3>
+                    <span class="badge badge-success" id="verbalCount">10 Questions</span>
+                  </div>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Sentence Correction, Reading Comprehension, Synonyms &amp; Antonyms, Idioms, Grammatical Error Spotting.
+                </p>
+              </div>
+              <button class="btn btn-secondary" data-action="open-test-modal" data-category="Verbal Ability">
+                Take Verbal Test <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Performance Trend Chart -->
+          <div class="card" style="margin-bottom:2rem;">
+            <div class="card-header">
+              <h3 class="card-title">
+                <i class="fa-solid fa-chart-line" style="color:var(--primary);"></i>
+                Aptitude Performance Trajectory
+              </h3>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Historical Score Progression</span>
+            </div>
+            <div style="height:220px; position:relative;">
+              <canvas id="aptitudeTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Test History Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i>
+                Previous Test History
+              </h3>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="dsa-table">
+                <thead>
+                  <tr>
+                    <th>Attempt</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="aptitudeHistoryTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center; padding:1.5rem;">Loading test records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CBT Interactive Exam Room (Hidden until test starts) -->
+        <div class="cbt-container" id="cbtContainer">
+          <div class="cbt-top-bar">
+            <div class="test-title-info">
+              <h3 id="cbtTestTitle">Aptitude Assessment</h3>
+              <span class="test-meta-badge" id="cbtTestMeta">10 Questions | 15 Minutes</span>
+            </div>
+            <div class="timer-box">
+              <i class="fa-regular fa-clock"></i>
+              <span id="cbtTimerDisplay">15:00</span>
+            </div>
+          </div>
+
+          <div class="cbt-body">
+            <!-- Left Question Workspace -->
+            <div class="cbt-question-pane">
+              <div>
+                <div class="question-header">
+                  <span class="question-number-badge" id="cbtQuestionNumberBadge">Question 1 of 10</span>
+                  <div style="display:flex; gap:0.5rem;">
+                    <span class="badge badge-primary" id="cbtQuestionTopicBadge">Subtopic</span>
+                    <span class="badge badge-medium" id="cbtQuestionDiffBadge">Medium</span>
+                  </div>
+                </div>
+
+                <div class="question-text" id="cbtQuestionText">Question text loading...</div>
+
+                <div class="options-list" id="cbtOptionsList">
+                  <!-- Options A, B, C, D dynamically rendered -->
+                </div>
+              </div>
+
+              <!-- Navigation Controls -->
+              <div class="cbt-footer-controls">
+                <div class="controls-left">
+                  <button class="btn btn-secondary btn-sm" id="cbtMarkReviewBtn">
+                    <i class="fa-regular fa-bookmark"></i> Mark for Review
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="cbtClearBtn">
+                    Clear Response
+                  </button>
+                </div>
+                <div class="controls-right">
+                  <button class="btn btn-secondary" id="cbtPrevBtn" disabled>
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                  </button>
+                  <button class="btn btn-secondary" id="cbtNextBtn">
+                    Next Question <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                  <button class="btn btn-success" id="cbtSubmitTestBtn">
+                    <i class="fa-solid fa-check"></i> Submit Test
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Question Palette Pane -->
+            <div class="cbt-palette-pane">
+              <h4 style="font-size:0.95rem; margin-bottom:0.75rem;">Question Palette</h4>
+              <div class="palette-legend">
+                <div class="legend-item"><div class="legend-dot answered"></div> Answered</div>
+                <div class="legend-item"><div class="legend-dot unanswered"></div> Unanswered</div>
+                <div class="legend-item"><div class="legend-dot review"></div> For Review</div>
+              </div>
+              <div class="palette-grid" id="cbtPaletteGrid">
+                <!-- 1..N palette buttons -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Test Evaluation Results & Explanations (Shown after submission) -->
+        <div class="test-results-container" id="testResultsContainer">
+          <div class="score-summary-banner">
+            <h2 id="resScorePercent">80%</h2>
+            <p>Aptitude Assessment Performance Evaluation</p>
+            <div class="score-metrics-row">
+              <div class="score-metric">
+                <h4 id="resCorrectCount">8</h4>
+                <p>Correct Answers</p>
+              </div>
+              <div class="score-metric">
+                <h4 id="resIncorrectCount">2</h4>
+                <p>Incorrect</p>
+              </div>
+              <div class="score-metric">
+                <h4 id="resUnansweredCount">0</h4>
+                <p>Unanswered</p>
+              </div>
+              <div class="score-metric">
+                <h4 id="resTimeTaken">8m 45s</h4>
+                <p>Time Taken</p>
+              </div>
+            </div>
+            <div style="margin-top:2rem;">
+              <button class="btn btn-secondary btn-lg" id="returnToHubBtn" style="background:#fff; color:var(--primary);">
+                <i class="fa-solid fa-house"></i> Return to Aptitude Hub
+              </button>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.3rem; margin-bottom:1rem;">
+            <i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Detailed Question Review &amp; Explanations
+          </h3>
+          <div id="resDetailedReviewList">
+            <!-- Review cards with full explanations -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Test Configuration Modal -->
+  <div class="modal-overlay" id="testConfigModalOverlay">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-sliders"></i> Configure Practice Test</h3>
+        <button class="modal-close" id="closeTestModalBtn">&times;</button>
+      </div>
+      <form id="startTestForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Aptitude Domain</label>
+            <select name="category" id="testModalCategory" class="form-control" required>
+              <option value="All">Mixed Assessment (All Domains)</option>
+              <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+              <option value="Logical Reasoning">Logical Reasoning</option>
+              <option value="Verbal Ability">Verbal Ability</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select name="difficulty" class="form-control">
+                <option value="Mixed">Mixed (Standard Campus)</option>
+                <option value="Easy">Easy (Foundation)</option>
+                <option value="Medium">Medium (TCS/Infy Level)</option>
+                <option value="Hard">Hard (Product Level)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Questions</label>
+              <select name="questionCount" class="form-control">
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Duration (Minutes)</label>
+            <select name="durationMinutes" class="form-control">
+              <option value="10">10 Minutes (Speed Test)</option>
+              <option value="15" selected>15 Minutes (Standard)</option>
+              <option value="20">20 Minutes (Relaxed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTestModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Start Practice Test <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/aptitude.js"></script>
+</body>
+</html>

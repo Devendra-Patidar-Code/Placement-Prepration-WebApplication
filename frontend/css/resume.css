@@ -1,0 +1,243 @@
+/* ==========================================================
+   MediCaps HireReady - Resume Builder & ATS Review Styles
+   ========================================================== */
+
+/* Split Workspace */
+.resume-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Builder Controls Form */
+.builder-pane {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.builder-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.builder-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.repeater-card {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.repeater-remove-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Skills Tag Input */
+.skills-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  min-height: 50px;
+}
+
+.skill-tag {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skill-tag span {
+  cursor: pointer;
+}
+
+/* ATS & Action Header */
+.resume-action-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ats-score-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.ats-score-badge {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* ================= Preview Pane & A4 Resume Paper ================= */
+.preview-pane {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.resume-paper {
+  background: #ffffff;
+  color: #1e293b;
+  width: 100%;
+  min-height: 850px;
+  padding: 2.5rem 3rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #cbd5e1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+/* Resume Paper Inner Typography */
+.resume-paper h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.resume-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid #0f172a;
+}
+
+.resume-contact-bar a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.resume-block {
+  margin-bottom: 1.25rem;
+}
+
+.resume-block-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0f172a;
+  letter-spacing: 0.8px;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.resume-item {
+  margin-bottom: 0.75rem;
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.resume-item-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #475569;
+  margin-bottom: 0.3rem;
+}
+
+.resume-item-desc {
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.resume-skills-text {
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* Print Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .sidebar, .top-navbar, .builder-pane, .preview-toolbar, #toast-container {
+    display: none !important;
+  }
+  .preview-pane, .resume-paper, .resume-paper * {
+    visibility: visible;
+  }
+  .preview-pane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .resume-paper {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .resume-workspace {
+    grid-template-columns: 1fr;
+  }
+}

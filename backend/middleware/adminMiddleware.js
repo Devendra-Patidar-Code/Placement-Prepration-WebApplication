@@ -1,0 +1,25 @@
+/**
+ * MediCaps HireReady - Admin Role Authorization Middleware
+ */
+
+function requireAdmin(req, res, next) {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Unauthorized. Sign in required.'
+    });
+  }
+
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Access denied. Administrative privileges required.'
+    });
+  }
+
+  next();
+}
+
+module.exports = {
+  requireAdmin
+};

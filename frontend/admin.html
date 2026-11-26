@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Panel | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Administration</div>
+        <a href="admin.html" class="menu-item active" id="adminNavLink">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="profile.html" class="menu-item">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar" style="background:var(--error-bg); color:var(--error);">AD</div>
+          <div class="user-info">
+            <span class="user-name">Placement Admin</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">University Placement Administration Portal</h2>
+        </div>
+        <div class="nav-right">
+          <span class="badge badge-danger">ADMIN MODE</span>
+          <button class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Overview Platform Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-details">
+              <h4>Registered Students</h4>
+              <div class="stat-value" id="statTotalStudents">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success"><i class="fa-solid fa-code"></i></div>
+            <div class="stat-details">
+              <h4>DSA Questions</h4>
+              <div class="stat-value" id="statTotalDsa">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info"><i class="fa-solid fa-brain"></i></div>
+            <div class="stat-details">
+              <h4>Aptitude Questions</h4>
+              <div class="stat-value" id="statTotalApt">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning"><i class="fa-solid fa-building"></i></div>
+            <div class="stat-details">
+              <h4>Recruiter Profiles</h4>
+              <div class="stat-value" id="statTotalCompanies">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-pane="paneStudents">
+            <i class="fa-solid fa-user-graduate"></i> Manage Students
+          </button>
+          <button class="admin-tab-btn" data-pane="paneDsa">
+            <i class="fa-solid fa-code"></i> Manage DSA Bank
+          </button>
+          <button class="admin-tab-btn" data-pane="paneAptitude">
+            <i class="fa-solid fa-brain"></i> Manage Aptitude
+          </button>
+          <button class="admin-tab-btn" data-pane="paneCompanies">
+            <i class="fa-solid fa-building"></i> Manage Companies
+          </button>
+          <button class="admin-tab-btn" data-pane="paneDrives">
+            <i class="fa-solid fa-briefcase"></i> Placement Drives
+          </button>
+          <button class="admin-tab-btn" data-pane="paneLogs">
+            <i class="fa-solid fa-clock-rotate-left"></i> Activity Logs
+          </button>
+        </div>
+
+        <!-- Tab 1: Manage Students -->
+        <div class="admin-pane active" id="paneStudents">
+          <div class="admin-table-header">
+            <h3>Registered Placement Candidates</h3>
+            <input type="text" id="adminStudentSearch" class="form-control" style="width:280px;" placeholder="Search name, enrollment, email...">
+          </div>
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Student Info</th>
+                  <th>Enrollment No</th>
+                  <th>Branch &amp; Year</th>
+                  <th>DSA Progress</th>
+                  <th>Points</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem;">Loading candidates...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Manage DSA -->
+        <div class="admin-pane" id="paneDsa">
+          <div class="admin-table-header">
+            <h3>DSA Practice Problem Bank</h3>
+            <button class="btn btn-primary" onclick="document.getElementById('createDsaModal').classList.add('active')">
+              <i class="fa-solid fa-plus"></i> Add DSA Question
+            </button>
+          </div>
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Difficulty</th>
+                  <th>Recruiters</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminDsaTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem;">Loading problems...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Manage Aptitude -->
+        <div class="admin-pane" id="paneAptitude">
+          <div class="admin-table-header">
+            <h3>Aptitude CBT Question Bank</h3>
+            <button class="btn btn-primary" onclick="document.getElementById('createAptitudeModal').classList.add('active')">
+              <i class="fa-solid fa-plus"></i> Add Aptitude Question
+            </button>
+          </div>
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Subtopic</th>
+                  <th>Question Preview</th>
+                  <th>Difficulty</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminAptitudeTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem;">Loading questions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Manage Companies -->
+        <div class="admin-pane" id="paneCompanies">
+          <div class="admin-table-header">
+            <h3>Campus Recruiter Profiles</h3>
+            <button class="btn btn-primary" onclick="document.getElementById('createCompanyModal').classList.add('active')">
+              <i class="fa-solid fa-plus"></i> Add Recruiter Profile
+            </button>
+          </div>
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Company Name</th>
+                  <th>Tier</th>
+                  <th>Package Range</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCompaniesTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem;">Loading companies...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Manage Placement Drives -->
+        <div class="admin-pane" id="paneDrives">
+          <div class="admin-table-header">
+            <h3>Active &amp; Upcoming Campus Drives</h3>
+            <button class="btn btn-primary" onclick="document.getElementById('createDriveModal').classList.add('active')">
+              <i class="fa-solid fa-plus"></i> Schedule Placement Drive
+            </button>
+          </div>
+          <div class="admin-table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>Package</th>
+                  <th>Drive Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminDrivesTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem;">Loading drives...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 6: Activity Logs -->
+        <div class="admin-pane" id="paneLogs">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Real-time Platform Activity Audit Trail</h3>
+            </div>
+            <div id="adminLogsList">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Create DSA Question -->
+  <div class="modal-overlay" id="createDsaModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-code"></i> Add DSA Question</h3>
+        <button class="modal-close" onclick="document.getElementById('createDsaModal').classList.remove('active')">&times;</button>
+      </div>
+      <form id="createDsaForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Problem Title *</label>
+              <input type="text" name="title" class="form-control" required placeholder="e.g. Valid Anagram">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select name="category" class="form-control" required>
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Linked Lists">Linked Lists</option>
+                <option value="Stack">Stack</option>
+                <option value="Queue">Queue</option>
+                <option value="Binary Search">Binary Search</option>
+                <option value="Sorting">Sorting</option>
+                <option value="Recursion">Recursion</option>
+                <option value="Trees">Trees</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+                <option value="Hashing">Hashing</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Difficulty *</label>
+              <select name="difficulty" class="form-control" required>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Tags</label>
+              <input type="text" name="company_tags" class="form-control" placeholder="e.g. Amazon, TCS, Infosys">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Problem Description *</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Constraints</label>
+            <input type="text" name="constraints" class="form-control" placeholder="• 1 <= s.length <= 10^5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Solution Approach / Explanation</label>
+            <textarea name="solution_approach" class="form-control" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('createDsaModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create Aptitude Question -->
+  <div class="modal-overlay" id="createAptitudeModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-brain"></i> Add Aptitude Question</h3>
+        <button class="modal-close" onclick="document.getElementById('createAptitudeModal').classList.remove('active')">&times;</button>
+      </div>
+      <form id="createAptitudeForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select name="category" class="form-control" required>
+                <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+                <option value="Logical Reasoning">Logical Reasoning</option>
+                <option value="Verbal Ability">Verbal Ability</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtopic *</label>
+              <input type="text" name="subtopic" class="form-control" placeholder="e.g. Time & Work" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select name="difficulty" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Question Text *</label>
+            <textarea name="question_text" class="form-control" rows="2" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Option A *</label>
+              <input type="text" name="option_a" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Option B *</label>
+              <input type="text" name="option_b" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Option C</label>
+              <input type="text" name="option_c" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Option D</label>
+              <input type="text" name="option_d" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Correct Option *</label>
+              <select name="correct_option" class="form-control" required>
+                <option value="A">Option A</option>
+                <option value="B">Option B</option>
+                <option value="C">Option C</option>
+                <option value="D">Option D</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Step-by-Step Explanation *</label>
+            <textarea name="explanation" class="form-control" rows="2" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('createAptitudeModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Aptitude Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create Company -->
+  <div class="modal-overlay" id="createCompanyModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-building"></i> Add Recruiter Profile</h3>
+        <button class="modal-close" onclick="document.getElementById('createCompanyModal').classList.remove('active')">&times;</button>
+      </div>
+      <form id="createCompanyForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Company Name *</label>
+              <input type="text" name="name" class="form-control" required placeholder="e.g. Cisco Systems">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tier</label>
+              <select name="tier" class="form-control">
+                <option value="Tier 1">Tier 1 IT Services</option>
+                <option value="Product">Product / FAANG</option>
+                <option value="Consulting">Consulting / Analytics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Package Range</label>
+              <input type="text" name="package_range" class="form-control" placeholder="e.g. 7.0 - 14.0 LPA">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Overview *</label>
+            <textarea name="overview" class="form-control" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Campus Eligibility Criteria *</label>
+            <textarea name="eligibility_criteria" class="form-control" rows="2" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('createCompanyModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recruiter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create Drive -->
+  <div class="modal-overlay" id="createDriveModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-briefcase"></i> Schedule Campus Drive</h3>
+        <button class="modal-close" onclick="document.getElementById('createDriveModal').classList.remove('active')">&times;</button>
+      </div>
+      <form id="createDriveForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input type="text" name="company_name" class="form-control" required placeholder="e.g. Persistent Systems">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role Title *</label>
+            <input type="text" name="role_title" class="form-control" required placeholder="e.g. Software Engineer">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Package (CTC)</label>
+              <input type="text" name="package_ctc" class="form-control" placeholder="e.g. 6.5 LPA">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Drive Date *</label>
+              <input type="date" name="drive_date" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Eligibility</label>
+            <input type="text" name="eligibility" class="form-control" placeholder="B.Tech CS/IT with 60%+ throughout">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Venue / Mode</label>
+            <input type="text" name="venue_or_link" class="form-control" placeholder="Medi-Caps Auditorium / Online">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('createDriveModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Schedule Drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

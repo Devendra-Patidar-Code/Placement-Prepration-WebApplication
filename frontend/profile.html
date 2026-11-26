@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile &amp; Badges | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Personal &amp; Admin</div>
+        <a href="profile.html" class="menu-item active">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="admin.html" class="menu-item" id="adminNavLink" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">Student Profile &amp; Achievement Badges</h2>
+        </div>
+        <div class="nav-right">
+          <div class="streak-pill">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakCount">1 Days</span>
+          </div>
+          <button class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Profile Overview Card -->
+        <div class="card" style="margin-bottom:2rem; background:var(--bg-card);">
+          <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+            <div id="profileHeaderAvatar" style="width:84px; height:84px; border-radius:50%; background:var(--primary-light); color:var(--primary); font-size:2.2rem; font-weight:800; display:flex; align-items:center; justify-content:center;">
+              AS
+            </div>
+            <div style="flex:1;">
+              <h2 id="profileHeaderName" style="font-size:1.6rem; margin-bottom:0.25rem;">Student Name</h2>
+              <div id="profileHeaderEnrollment" style="font-size:0.9rem; color:var(--text-muted); font-weight:600; margin-bottom:0.25rem;">Enrollment: EN21CS301001</div>
+              <div id="profileHeaderBranch" style="font-size:0.85rem; color:var(--primary);">Computer Science &bull; Final Year</div>
+            </div>
+            <div style="display:flex; gap:1rem;">
+              <div class="card" style="padding:0.75rem 1.25rem; text-align:center;">
+                <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;">Academic Score</span>
+                <div id="profileCgpaBadge" style="font-size:1.2rem; font-weight:800; color:var(--primary);">8.5 CGPA</div>
+              </div>
+              <div class="card" style="padding:0.75rem 1.25rem; text-align:center;">
+                <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;">Streak</span>
+                <div id="profileStreakBadge" style="font-size:1.2rem; font-weight:800; color:#ea580c;">5 Days</div>
+              </div>
+              <div class="card" style="padding:0.75rem 1.25rem; text-align:center;">
+                <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;">Platform Score</span>
+                <div id="profilePointsBadge" style="font-size:1.2rem; font-weight:800; color:var(--success);">450 Pts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left: Edit Profile Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <i class="fa-solid fa-id-card" style="color:var(--primary);"></i> Placement Profile Details
+              </h3>
+            </div>
+            <form id="profileDetailsForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="profInputName" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email (Read Only)</label>
+                  <input type="email" id="profInputEmail" class="form-control" readonly style="opacity:0.75;">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Mobile Number</label>
+                  <input type="text" id="profInputMobile" name="mobile" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Enrollment No (Read Only)</label>
+                  <input type="text" id="profInputEnroll" class="form-control" readonly style="opacity:0.75;">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">B.Tech CGPA (out of 10)</label>
+                  <input type="number" step="0.01" id="profInputCgpa" name="cgpa" class="form-control" placeholder="e.g. 8.65">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">10th Class Percentage (%)</label>
+                  <input type="number" step="0.1" id="profInputTenth" name="tenth_percent" class="form-control" placeholder="e.g. 92.4">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">12th Class Percentage (%)</label>
+                  <input type="number" step="0.1" id="profInputTwelfth" name="twelfth_percent" class="form-control" placeholder="e.g. 88.6">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Professional Bio / About Me</label>
+                <textarea id="profInputBio" name="bio" class="form-control" rows="3" placeholder="Brief summary of your technical interests and aspirations..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Skills (Comma-separated)</label>
+                <input type="text" id="profInputSkills" name="skills" class="form-control" placeholder="C++, Java, Python, React, SQL, Cloud">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">GitHub Profile</label>
+                  <input type="url" id="profInputGithub" name="github_url" class="form-control" placeholder="https://github.com/username">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">LinkedIn Profile</label>
+                  <input type="url" id="profInputLinkedin" name="linkedin_url" class="form-control" placeholder="https://linkedin.com/in/username">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Portfolio URL</label>
+                  <input type="url" id="profInputPortfolio" name="portfolio_url" class="form-control" placeholder="https://myportfolio.dev">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Preferred Placement Roles</label>
+                  <input type="text" id="profInputRoles" name="preferred_roles" class="form-control" placeholder="SDE-1, Full Stack Developer, Systems Analyst">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+                <i class="fa-solid fa-floppy-disk"></i> Save Profile Details
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Security & Achievements -->
+          <div>
+            <!-- Change Password Card -->
+            <div class="card" style="margin-bottom:2rem;">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> Security &amp; Password
+                </h3>
+              </div>
+              <form id="changePasswordForm">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" name="currentPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password (Min 6 chars)</label>
+                  <input type="password" name="newPassword" class="form-control" minlength="6" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" name="confirmPassword" class="form-control" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width:100%;">
+                  Update Password
+                </button>
+              </form>
+            </div>
+
+            <!-- Achievement Badges Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-medal" style="color:#f59e0b;"></i> Placement Milestones &amp; Badges
+                </h3>
+              </div>
+              <div id="achievementsBadgesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:1rem;">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

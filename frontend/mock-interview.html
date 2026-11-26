@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mock Interview | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/interview.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item active">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Personal &amp; Admin</div>
+        <a href="profile.html" class="menu-item">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="admin.html" class="menu-item" id="adminNavLink" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">AI Mock Interview Simulator</h2>
+        </div>
+        <div class="nav-right">
+          <div class="streak-pill">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakCount">1 Days</span>
+          </div>
+          <button class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- 1. Topic Hub & History -->
+        <div id="interviewHub">
+          <!-- Hub Banner -->
+          <div class="card" style="margin-bottom:2rem; background:var(--bg-card); border-left:4px solid var(--primary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+              <div>
+                <span class="badge badge-primary" style="margin-bottom:0.5rem;">Google Gemini 1.5 Powered</span>
+                <h2 style="font-size:1.5rem; margin-bottom:0.35rem;">Real-time Technical &amp; HR Interview Simulation</h2>
+                <p style="font-size:0.9rem; max-width:700px;">
+                  Practice one-on-one placement interviews evaluated strictly by Google Gemini AI. Instant 0-10 scoring, detailed strengths, improvement areas, and model sample answers. Includes local fallback for 100% reliability.
+                </p>
+              </div>
+              <button class="btn btn-primary btn-lg" onclick="launchInterviewTopic('Mixed technical interview')">
+                <i class="fa-solid fa-play"></i> Start Mixed Technical
+              </button>
+            </div>
+          </div>
+
+          <!-- Topics Grid -->
+          <h3 style="font-size:1.25rem; margin-bottom:1rem;">Select Interview Subject Area</h3>
+          <div class="interview-topics-grid" id="interviewTopicsGrid">
+            <div class="spinner"></div>
+          </div>
+
+          <!-- Interview History -->
+          <div class="card" style="margin-top:2.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">
+                <i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i>
+                Your Past Mock Interview Performance
+              </h3>
+            </div>
+            <div id="interviewHistoryList">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Active Interview Simulation Room (Hidden until started) -->
+        <div class="interview-room" id="interviewRoom">
+          <div class="interview-session-card">
+            <!-- Header -->
+            <div class="interview-session-header">
+              <div>
+                <h3 id="sessionTopicTitle" style="font-size:1.2rem; margin-bottom:0.2rem;">Java Technical Interview</h3>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                  <span class="badge badge-primary" id="questionCounterLabel">Question 1 of 5</span>
+                  <span class="badge badge-medium" id="sessionDiffBadge">Medium</span>
+                </div>
+              </div>
+              <div>
+                <span id="aiSourceTag" class="ai-engine-tag gemini">
+                  <i class="fa-solid fa-sparkles"></i> Gemini AI Verified
+                </span>
+              </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="ai-question-box">
+              <div class="ai-question-label">
+                <i class="fa-solid fa-circle-question"></i> Interviewer Question:
+              </div>
+              <div class="ai-question-text" id="interviewQuestionText">
+                Question text loading...
+              </div>
+            </div>
+
+            <!-- Student Answer Textarea -->
+            <div class="answer-input-area">
+              <label class="form-label">
+                <i class="fa-solid fa-pen-to-square"></i> Your Written Response:
+              </label>
+              <textarea id="candidateAnswerInput" class="answer-textarea" placeholder="Formulate your response thoroughly. Explain definitions, internal mechanisms, time/space complexity, and practical examples..."></textarea>
+              <div class="answer-helper-bar">
+                <span><i class="fa-solid fa-circle-info"></i> Aim for structured answers using definitions and practical use-cases.</span>
+                <span id="answerWordCount">0 Words</span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary btn-lg" id="submitAnswerBtn">
+                Submit Answer &amp; Evaluate <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+
+            <!-- 3. AI Evaluation Feedback Card (Shown after submitting) -->
+            <div class="ai-evaluation-card" id="aiEvaluationCard">
+              <div class="score-display-box">
+                <div class="eval-score-num" id="evalScoreValue">8.5 / 10</div>
+                <div class="eval-score-meta">
+                  <h4>Hiring Evaluator Rating</h4>
+                  <p>Assessed on technical accuracy, concept mastery, and clarity</p>
+                  <div style="margin-top:0.4rem;">
+                    <span id="evalSourceIndicator" class="ai-engine-tag gemini">
+                      <i class="fa-solid fa-sparkles"></i> Gemini 1.5 Evaluation
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Strengths -->
+              <div class="feedback-section">
+                <div class="feedback-title" style="color:var(--success);">
+                  <i class="fa-solid fa-circle-check"></i> Key Strengths Identified:
+                </div>
+                <div class="feedback-content" id="evalStrengthsText">
+                  Good structural breakdown.
+                </div>
+              </div>
+
+              <!-- Weaknesses -->
+              <div class="feedback-section">
+                <div class="feedback-title" style="color:var(--error);">
+                  <i class="fa-solid fa-triangle-exclamation"></i> Gaps &amp; Missing Details:
+                </div>
+                <div class="feedback-content" id="evalWeaknessesText">
+                  Could include edge case analysis.
+                </div>
+              </div>
+
+              <!-- Improvement Suggestions -->
+              <div class="feedback-section">
+                <div class="feedback-title" style="color:var(--primary);">
+                  <i class="fa-solid fa-lightbulb"></i> Actionable Improvement Suggestions:
+                </div>
+                <div class="feedback-content" id="evalSuggestionsText">
+                  Practice explaining underlying mechanisms.
+                </div>
+              </div>
+
+              <!-- Improved Sample Answer -->
+              <div class="feedback-section">
+                <div class="feedback-title" style="color:#166534;">
+                  <i class="fa-solid fa-star"></i> Model Benchmark Answer:
+                </div>
+                <div class="sample-answer-box" id="evalSampleAnswerText">
+                  Ideal sample response.
+                </div>
+              </div>
+
+              <!-- Navigation to next question or finish -->
+              <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+                <button class="btn btn-primary btn-lg" id="evalNextQuestionBtn">
+                  Proceed to Next Question <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-success btn-lg" id="finishInterviewBtn" style="display:none;">
+                  <i class="fa-solid fa-trophy"></i> Complete Simulation
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interview Setup Modal -->
+  <div class="modal-overlay" id="interviewSetupModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 class="card-title"><i class="fa-solid fa-microphone"></i> Setup Mock Interview</h3>
+        <button class="modal-close" onclick="document.getElementById('interviewSetupModal').classList.remove('active')">&times;</button>
+      </div>
+      <form id="startInterviewForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Interview Topic</label>
+            <select name="topic" id="interviewTopicSelect" class="form-control" required>
+              <option value="Java">Java Technical Interview</option>
+              <option value="C++">C++ Systems Interview</option>
+              <option value="Python">Python Developer Interview</option>
+              <option value="DSA">Data Structures &amp; Algorithms</option>
+              <option value="DBMS">DBMS &amp; SQL Interview</option>
+              <option value="Operating System">Operating Systems</option>
+              <option value="Computer Networks">Computer Networks</option>
+              <option value="OOP">Object Oriented Programming</option>
+              <option value="HR">HR &amp; Behavioral Interview</option>
+              <option value="Mixed technical interview">Mixed Technical Interview</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select name="difficulty" class="form-control">
+                <option value="Medium" selected>Medium (Standard Campus)</option>
+                <option value="Easy">Easy (Fundamentals)</option>
+                <option value="Hard">Hard (Product Level)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Total Questions</label>
+              <select name="totalQuestions" class="form-control">
+                <option value="3">3 Questions (Quick)</option>
+                <option value="5" selected>5 Questions (Standard)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('interviewSetupModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Begin Simulation <i class="fa-solid fa-microphone"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interview.js"></script>
+  <script>
+    // Word counter
+    const txtArea = document.getElementById('candidateAnswerInput');
+    const wordCountEl = document.getElementById('answerWordCount');
+    if (txtArea && wordCountEl) {
+      txtArea.addEventListener('input', () => {
+        const words = txtArea.value.trim().split(/\s+/).filter(Boolean).length;
+        wordCountEl.textContent = `${words} Words`;
+      });
+    }
+  </script>
+</body>
+</html>

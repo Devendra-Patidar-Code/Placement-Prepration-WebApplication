@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-page-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      background-color: var(--bg-main);
+    }
+    .auth-card-wide {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-page-container">
+    <div class="auth-card-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <a href="index.html" style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+        <button class="theme-toggle" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+      </div>
+
+      <div style="text-align:center; margin-bottom:2rem;">
+        <div class="brand-logo" style="margin: 0 auto 0.75rem; width:46px; height:46px; font-size:1.3rem;">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h2>Create Student Account</h2>
+        <p>Register for MediCaps HireReady campus recruitment portal</p>
+      </div>
+
+      <form id="signupForm">
+        <!-- Personal Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name *</label>
+            <input type="text" id="regName" name="name" class="form-control" placeholder="e.g. Aayush Sharma" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">College / Personal Email *</label>
+            <input type="email" id="regEmail" name="email" class="form-control" placeholder="student@medicaps.ac.in" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regMobile">Mobile Number *</label>
+            <input type="tel" id="regMobile" name="mobile" class="form-control" placeholder="10-digit mobile" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEnroll">Enrollment Number *</label>
+            <input type="text" id="regEnroll" name="enrollment_no" class="form-control" placeholder="e.g. EN21CS301001" required>
+          </div>
+        </div>
+
+        <!-- Academic Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regBranch">Branch / Department *</label>
+            <select id="regBranch" name="branch" class="form-control" required>
+              <option value="">Select Branch</option>
+              <option value="Computer Science & Engineering">Computer Science & Engineering (CSE)</option>
+              <option value="Information Technology">Information Technology (IT)</option>
+              <option value="Electronics & Communication">Electronics & Communication (ECE)</option>
+              <option value="Electrical & Electronics">Electrical & Electronics (EEE)</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regYear">Academic Year *</label>
+            <select id="regYear" name="year" class="form-control" required>
+              <option value="4">4th Year (Final Year)</option>
+              <option value="3">3rd Year (Pre-Final)</option>
+              <option value="2">2nd Year</option>
+              <option value="1">1st Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regSem">Current Semester *</label>
+            <select id="regSem" name="semester" class="form-control" required>
+              <option value="8">Semester 8</option>
+              <option value="7" selected>Semester 7</option>
+              <option value="6">Semester 6</option>
+              <option value="5">Semester 5</option>
+              <option value="4">Semester 4</option>
+              <option value="3">Semester 3</option>
+              <option value="2">Semester 2</option>
+              <option value="1">Semester 1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regSection">Class Section *</label>
+            <input type="text" id="regSection" name="section" class="form-control" placeholder="e.g. A, B, C, CS-1" required>
+          </div>
+        </div>
+
+        <!-- Passwords -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password *</label>
+            <input type="password" id="regPassword" name="password" class="form-control" placeholder="Min. 6 characters" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">Confirm Password *</label>
+            <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-control" placeholder="Repeat password" minlength="6" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; margin-top:1rem;">
+          Complete Registration <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div style="text-align:center; margin-top:1.5rem; font-size:0.88rem; color:var(--text-muted);">
+        Already registered?
+        <a href="login.html" style="color:var(--primary); font-weight:700;">Sign In Here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

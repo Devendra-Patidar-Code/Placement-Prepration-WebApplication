@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | MediCaps HireReady</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <h3>HireReady</h3>
+          <span>Medi-Caps Univ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item active">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="dsa.html" class="menu-item">
+          <i class="fa-solid fa-code"></i> DSA Practice
+        </a>
+        <a href="aptitude.html" class="menu-item">
+          <i class="fa-solid fa-brain"></i> Aptitude Tests
+        </a>
+        <a href="mock-interview.html" class="menu-item">
+          <i class="fa-solid fa-robot"></i> AI Mock Interview
+        </a>
+        <a href="companies.html" class="menu-item">
+          <i class="fa-solid fa-building"></i> Company Prep
+        </a>
+        <a href="resume.html" class="menu-item">
+          <i class="fa-solid fa-file-invoice"></i> Resume Builder
+        </a>
+
+        <div class="menu-label">Personal &amp; Admin</div>
+        <a href="profile.html" class="menu-item">
+          <i class="fa-solid fa-user-astronaut"></i> My Profile &amp; Badges
+        </a>
+        <a href="admin.html" class="menu-item" id="adminNavLink" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+        <a href="javascript:void(0)" class="menu-item logout-btn" style="color:var(--error);">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 class="page-title">Placement Readiness Dashboard</h2>
+        </div>
+        <div class="nav-right">
+          <div class="streak-pill" title="Daily Placement Streak">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakCount">1 Days</span>
+          </div>
+          <div class="badge badge-success" id="topbarPointsCount" style="padding:0.4rem 0.8rem; font-size:0.85rem;">
+            50 Pts
+          </div>
+          <button class="theme-toggle" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-content">
+            <h1>Welcome back, <span id="welcomeStudentName">Scholar</span>! 👋</h1>
+            <p id="welcomeStudentBranch">Computer Science &amp; Engineering &bull; Final Year</p>
+          </div>
+          <div class="welcome-action">
+            <a href="mock-interview.html" class="btn">
+              <i class="fa-solid fa-microphone"></i> Practice AI Interview
+            </a>
+            <a href="dsa.html" class="btn">
+              <i class="fa-solid fa-code"></i> Solve DSA
+            </a>
+          </div>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary"><i class="fa-solid fa-code"></i></div>
+            <div class="stat-details">
+              <h4>DSA Solved</h4>
+              <div class="stat-value" id="statDsaSolved">0</div>
+              <div class="stat-subtext" id="statDsaSubtext">Target: 20 problems</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon success"><i class="fa-solid fa-brain"></i></div>
+            <div class="stat-details">
+              <h4>Aptitude Tests</h4>
+              <div class="stat-value" id="statAptitudeTests">0</div>
+              <div class="stat-subtext" id="statAptitudeSubtext">Practice CBT tests</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon info"><i class="fa-solid fa-microphone"></i></div>
+            <div class="stat-details">
+              <h4>Mock Interviews</h4>
+              <div class="stat-value" id="statInterviewCount">0</div>
+              <div class="stat-subtext" id="statInterviewSubtext">AI evaluations</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon warning"><i class="fa-solid fa-fire"></i></div>
+            <div class="stat-details">
+              <h4>Learning Streak</h4>
+              <div class="stat-value" id="statStreakDays">1 Days</div>
+              <div class="stat-subtext" id="statStreakPoints">Active streak points</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Main Dashboard Layout -->
+        <div class="dashboard-grid">
+          <!-- Left Column -->
+          <div>
+            <!-- Placement Readiness Assessment Card -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-award" style="color:var(--primary);"></i>
+                  Placement Readiness Index
+                </h3>
+                <span class="badge badge-primary">Dynamic Algorithm</span>
+              </div>
+              <div class="readiness-box">
+                <div class="readiness-gauge">
+                  <canvas id="readinessDoughnutChart" width="140" height="140"></canvas>
+                  <div class="gauge-inner">
+                    <span class="gauge-percent" id="overallReadinessPercent">45%</span>
+                    <span class="gauge-label">Readiness</span>
+                  </div>
+                </div>
+
+                <div class="readiness-details">
+                  <div class="readiness-bar-group">
+                    <div class="bar-header">
+                      <span>Data Structures &amp; Algorithms (30%)</span>
+                      <span id="dsaProgressLabel">40%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="dsaProgressBar" style="width: 40%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="readiness-bar-group">
+                    <div class="bar-header">
+                      <span>Aptitude &amp; Reasoning (25%)</span>
+                      <span id="aptitudeProgressLabel">50%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="aptitudeProgressBar" style="width: 50%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="readiness-bar-group">
+                    <div class="bar-header">
+                      <span>Mock Interview Proficiency (20%)</span>
+                      <span id="interviewProgressLabel">40%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="interviewProgressBar" style="width: 40%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="readiness-bar-group">
+                    <div class="bar-header">
+                      <span>Placement Resume &amp; ATS Score (15%)</span>
+                      <span id="resumeProgressLabel">65%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="resumeProgressBar" style="width: 65%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Strengths & Weaknesses Sub-grid -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border-light);">
+                <div>
+                  <h4 style="font-size:0.85rem; color:var(--success); margin-bottom:0.5rem;">
+                    <i class="fa-solid fa-circle-check"></i> Key Strengths
+                  </h4>
+                  <ul id="readinessStrengthsList" style="padding-left:0;">
+                    <li>Strong foundation in core concepts</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-size:0.85rem; color:var(--warning); margin-bottom:0.5rem;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Growth Opportunities
+                  </h4>
+                  <ul id="readinessWeakList" style="padding-left:0;">
+                    <li>Complete more mock interview sessions</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Activity Chart -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-chart-column" style="color:var(--primary);"></i>
+                  Weekly Preparation Volume
+                </h3>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Last 7 Days</span>
+              </div>
+              <div style="height: 220px; position: relative;">
+                <canvas id="weeklyActivityChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Top Recruiter Placement Drives -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-briefcase" style="color:var(--primary);"></i>
+                  Upcoming Campus Drives &bull; Medi-Caps University
+                </h3>
+                <a href="companies.html" class="btn btn-secondary btn-sm">View Recruiters</a>
+              </div>
+              <div class="drives-list" id="upcomingDrivesList">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Daily Placement Challenge Card -->
+            <div class="card" id="dailyChallengeCard" style="margin-bottom: 1.5rem; border-left: 4px solid var(--primary);">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-fire" style="color:#ea580c;"></i> Daily Challenge
+                </h3>
+                <span class="badge badge-warning">+30 Pts</span>
+              </div>
+              <div>
+                <h4 id="dailyChallengeTitle" style="font-size:0.95rem; margin-bottom:0.3rem;">Arrays &amp; Speed Math</h4>
+                <p id="dailyChallengeDesc" style="font-size:0.82rem; margin-bottom:0.85rem;">Solve Two Sum and complete the quantitative challenge.</p>
+                <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.82rem; margin-bottom:1rem;">
+                  <span id="dailyChallengeDsa" style="color:var(--primary); font-weight:600;"><i class="fa-solid fa-code"></i> Two Sum (Easy)</span>
+                  <span id="dailyChallengeApt" style="color:var(--secondary); font-weight:600;"><i class="fa-solid fa-brain"></i> Quantitative Practice</span>
+                </div>
+                <button class="btn btn-primary btn-sm" id="completeChallengeBtn" style="width:100%;">
+                  Mark Challenge Complete <i class="fa-solid fa-check"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Recommended Modules -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-compass" style="color:var(--primary);"></i>
+                  Recommended Next Steps
+                </h3>
+              </div>
+              <div id="recommendedModulesList">
+                <div class="spinner"></div>
+              </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-trophy" style="color:#f59e0b;"></i>
+                  Campus Leaderboard
+                </h3>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="leaderboard-table">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Student</th>
+                      <th>Branch</th>
+                      <th>Solved</th>
+                      <th>Points</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderboardTableBody">
+                    <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Recent Activity Timeline -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i>
+                  Recent Activity
+                </h3>
+              </div>
+              <div class="activity-list" id="recentActivityList">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
